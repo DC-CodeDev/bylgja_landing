@@ -1,0 +1,26 @@
+{
+  "name": "bylgja-landing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landing page for Bylgja, consuming the published package entrypoints.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "bylgja": "git+https://github.com/DC-CodeDev/bylgja.git#main",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "typescript": "^5.5.0",
+    "vite": "^8.1.4"
+  },
+  "scripts": {
+    "demo:build": "vite build --config demo/vite.config.ts",
+    "demo:dev": "vite --config demo/vite.config.ts",
+    "dev": "vite --config demo/vite.config.ts"
+  }
+}

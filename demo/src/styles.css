@@ -1,0 +1,742 @@
+/* ------------------------------------------------------------------ */
+/* Bylgja — landing                                                     */
+/* Lenguaje visual heredado de Huginn y Muninn (Yggdrasil Suite):       */
+/* Plus Jakarta Sans + JetBrains Mono, paleta dark #0F1117, acento      */
+/* terracota #C4847A, eyebrows en mono con tracking amplio.             */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Familias */
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Paleta compartida de la Suite (tema oscuro de Muninn/Huginn) */
+  --canvas: #0f1117;
+  --sidebar: #13151c;
+  --sheet: #1a1d27;
+  --raised: #232838;
+  --hover: #2c3346;
+  --border: #272c3a;
+  --text-hi: #e6e9f1;
+  --text-mid: #969cb0;
+  --text-lo: #565c70;
+  --accent: #c4847a;
+  --accent-glow: rgba(196, 132, 122, 0.16);
+  --selection-bg: #e6e9f1;
+  --selection-text: #0f1117;
+  --sheet-shadow: 0 10px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.03);
+
+  /* Eyebrow — patrón recurrente de la Suite */
+  --eyebrow-size: 10px;
+  --eyebrow-tracking: 0.14em;
+
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--text-mid);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--text-hi);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/* Estructura de página                                                 */
+/* ------------------------------------------------------------------ */
+
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 32px 96px;
+}
+
+.section {
+  margin-top: 140px;
+}
+
+/* Reveal por scroll — movido por useSpring (Bylgja) */
+.reveal {
+  opacity: var(--spring-progress, 0);
+  transform: translateY(calc((1 - var(--spring-progress, 0)) * 18px));
+  will-change: opacity, transform;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tipografía                                                           */
+/* ------------------------------------------------------------------ */
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: var(--eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--text-lo);
+  margin: 0 0 14px;
+}
+
+.eyebrow-index {
+  color: var(--accent);
+  margin-right: 10px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-hi);
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-hi);
+  margin: 0 0 8px;
+}
+
+.section-copy {
+  max-width: 58ch;
+  margin: 0;
+}
+
+.section-heading {
+  margin-bottom: 36px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero                                                                 */
+/* ------------------------------------------------------------------ */
+
+.hero {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 56px;
+  padding-top: 64px;
+}
+
+.hero-body {
+  opacity: var(--spring-progress, 0);
+  transform: translateY(calc((1 - var(--spring-progress, 0)) * 14px));
+  will-change: opacity, transform;
+}
+
+.hero-eyebrow {
+  color: var(--accent);
+}
+
+.hero-title {
+  font-size: clamp(56px, 10vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text-hi);
+  margin: 0 0 24px;
+}
+
+.hero-lede {
+  max-width: 56ch;
+  font-size: 18px;
+  margin: 0 0 20px;
+}
+
+.hero-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-lo);
+  margin: 0;
+}
+
+.hero-wave {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+  height: 34px;
+}
+
+.wave-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: calc(0.25 + var(--spring-progress, 0) * 0.75);
+  transform: translateY(calc((1 - var(--spring-progress, 0)) * 22px));
+  will-change: transform, opacity;
+}
+
+/* ------------------------------------------------------------------ */
+/* Paneles de demo                                                      */
+/* ------------------------------------------------------------------ */
+
+.panel {
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--sheet-shadow);
+  padding: 28px;
+}
+
+.panel-center {
+  display: flex;
+  justify-content: center;
+  padding: 48px 28px;
+}
+
+.panel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.panel-hint {
+  font-size: 12px;
+  color: var(--text-lo);
+  margin: 18px 0 0;
+}
+
+.mono-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-lo);
+  margin: 0;
+}
+
+/* Control segmentado */
+.segmented {
+  display: inline-flex;
+  background: var(--sidebar);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.segmented-option {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  border: none;
+  background: transparent;
+  color: var(--text-lo);
+  border-radius: 7px;
+  padding: 7px 14px;
+  transition: color 120ms ease, background 120ms ease;
+}
+
+.segmented-option:hover {
+  color: var(--text-mid);
+}
+
+.segmented-option[data-active="true"] {
+  background: var(--raised);
+  color: var(--text-hi);
+}
+
+/* Botones */
+.button {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-hi);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 18px;
+  transition: background 120ms ease;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+.button-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--canvas);
+}
+
+.button-accent:hover {
+  background: var(--accent);
+  filter: brightness(1.06);
+}
+
+/* ------------------------------------------------------------------ */
+/* 01 — Spring                                                          */
+/* ------------------------------------------------------------------ */
+
+.spring-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 72px;
+  padding: 0;
+  background: var(--sidebar);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  container-type: inline-size;
+}
+
+.spring-rail {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 1px;
+  background: var(--border);
+}
+
+.spring-dot {
+  position: absolute;
+  top: 50%;
+  left: 24px;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--accent-glow);
+  transform: translateX(calc(var(--spring-progress, 0) * (100cqw - 72px)));
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------------ */
+/* 02 — Presence (fade / fadeScale)                                     */
+/* ------------------------------------------------------------------ */
+
+.presence-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.presence-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.presence-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.dom-indicator {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-lo);
+}
+
+.dom-indicator[data-mounted="true"] {
+  color: var(--accent);
+  border-color: var(--accent-glow);
+  background: var(--accent-glow);
+}
+
+.presence-stage {
+  width: 100%;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  background: var(--sidebar);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.presence-chip {
+  display: grid;
+  place-items: center;
+}
+
+.presence-chip-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-hi);
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 26px;
+}
+
+.event-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 66px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--text-lo);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 03 — Modal                                                           */
+/* ------------------------------------------------------------------ */
+
+.demo-backdrop {
+  background: var(--canvas);
+  z-index: 200;
+}
+
+.backdrop-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 210;
+}
+
+.demo-panel {
+  pointer-events: auto;
+}
+
+.modal-content {
+  width: min(400px, calc(100vw - 48px));
+  background: var(--sheet);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--sheet-shadow);
+  padding: 28px;
+}
+
+.modal-content p {
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+
+.modal-content .eyebrow {
+  margin-bottom: 10px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 04 — Pressable                                                       */
+/* ------------------------------------------------------------------ */
+
+.pressable-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 44px 28px;
+}
+
+.press-shape {
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--text-hi);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.press-pill {
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 12px 26px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--canvas);
+}
+
+.press-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  font-size: 18px;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.press-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  border-radius: 12px;
+  padding: 18px 22px;
+}
+
+.press-card-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.press-card-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--text-lo);
+}
+
+/* ------------------------------------------------------------------ */
+/* 05 — selectedHighlight                                               */
+/* ------------------------------------------------------------------ */
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.file-item {
+  /* currentColor alimenta el ::before de bylgja-selected-highlight */
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 11px 14px;
+  text-align: left;
+}
+
+.file-item::before {
+  border-radius: 8px;
+}
+
+.file-item:hover {
+  background: var(--sidebar);
+}
+
+.file-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-lo);
+  flex-shrink: 0;
+  opacity: calc(0.4 + var(--spring-progress, 0) * 0.6);
+  background: color-mix(in srgb, var(--accent) calc(var(--spring-progress, 0) * 100%), var(--text-lo));
+}
+
+.file-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-hi);
+  flex: 1;
+}
+
+.file-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--text-lo);
+}
+
+/* ------------------------------------------------------------------ */
+/* 06 — Motor                                                           */
+/* ------------------------------------------------------------------ */
+
+.curve-plot {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.curve {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.curve-gentle {
+  stroke: var(--text-mid);
+}
+
+.curve-snappy {
+  stroke: var(--accent);
+}
+
+.curve-rest {
+  stroke: var(--border);
+  stroke-dasharray: 4 6;
+}
+
+.curve-legend {
+  display: flex;
+  gap: 22px;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.legend-gentle {
+  color: var(--text-mid);
+}
+.legend-gentle::before {
+  background: var(--text-mid);
+}
+
+.legend-snappy {
+  color: var(--accent);
+}
+.legend-snappy::before {
+  background: var(--accent);
+}
+
+.legend-rest {
+  color: var(--text-lo);
+}
+.legend-rest::before {
+  background: var(--text-lo);
+  height: 1px;
+}
+
+/* ------------------------------------------------------------------ */
+/* 07 — Cierre                                                          */
+/* ------------------------------------------------------------------ */
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-hi);
+  background: var(--sidebar);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.code-block code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.footer {
+  margin-top: 120px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer .eyebrow {
+  margin: 0;
+  color: var(--text-mid);
+}
+
+.footer-siblings {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-lo);
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive                                                           */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0 20px 72px;
+  }
+
+  .section {
+    margin-top: 96px;
+  }
+
+  .presence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 72vh;
+  }
+}
+
+/* Si el usuario prefiere menos movimiento, la librería ya salta los
+   springs al estado final; el reveal queda visible de entrada. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-body {
+    opacity: 1;
+    transform: none;
+  }
+}
