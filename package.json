@@ -19,6 +19,7 @@
     "vite": "^8.1.4"
   },
   "scripts": {
+    "build": "vite build --config demo/vite.config.ts",
     "demo:build": "vite build --config demo/vite.config.ts",
     "demo:dev": "vite --config demo/vite.config.ts",
     "dev": "vite --config demo/vite.config.ts"
