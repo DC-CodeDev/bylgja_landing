@@ -9,6 +9,7 @@ import {
 import {
   SPRING_GENTLE,
   SPRING_SNAPPY,
+  Tooltip,
   createSpringSolver,
   useFade,
   useFadeScale,
@@ -19,6 +20,7 @@ import {
   useSpring,
   type SpringSolverConfig,
 } from "bylgja";
+import "bylgja/variants/tooltip.css";
 
 /* ------------------------------------------------------------------ */
 /* Utilidades locales de la landing                                    */
@@ -392,7 +394,59 @@ function ModalSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 04 — Pressable                                                      */
+/* 04 — Tooltip                                                        */
+/* ------------------------------------------------------------------ */
+
+function TooltipSection() {
+  return (
+    <section className="section" id="tooltip">
+      <Reveal>
+        <SectionHeading index="04" title="tooltip">
+          <h2>Contexto que acompaña al gesto</h2>
+          <p className="section-copy">
+            <code>Tooltip</code> coordina presencia, spring, accesibilidad y posición
+            desde un portal. Hover y foco comparten el mismo gesto; la superficie,
+            en cambio, sigue siendo enteramente de quien la consume.
+          </p>
+        </SectionHeading>
+
+        <div className="panel tooltip-demo">
+          <div className="tooltip-stage" aria-label="Demo de ubicaciones de tooltip">
+            <Tooltip content="Guardar cambios" placement="top" className="tooltip-content">
+              <button type="button" className="tooltip-trigger tooltip-trigger-top">Guardar</button>
+            </Tooltip>
+            <Tooltip content="Copiar al portapapeles" placement="left" className="tooltip-content">
+              <button type="button" className="tooltip-trigger tooltip-trigger-left">Copiar</button>
+            </Tooltip>
+            <span className="tooltip-center" aria-hidden="true">contexto</span>
+            <Tooltip content="Abrir configuración" placement="right" className="tooltip-content">
+              <button type="button" className="tooltip-trigger tooltip-trigger-right">Configuración</button>
+            </Tooltip>
+            <Tooltip content="Eliminar borrador" placement="bottom" className="tooltip-content">
+              <button type="button" className="tooltip-trigger tooltip-trigger-bottom">Eliminar</button>
+            </Tooltip>
+          </div>
+          <p className="panel-hint">
+            Probalo con mouse o Tab; Escape lo cierra. El portal recalcula al hacer
+            scroll o cambiar el tamaño del viewport.
+          </p>
+        </div>
+
+        <pre className="code-block tooltip-code">
+          <code>{`import { Tooltip } from "bylgja";
+import "bylgja/variants/tooltip.css";
+
+<Tooltip content="Guardar cambios" placement="top">
+  <button type="button">Guardar</button>
+</Tooltip>`}</code>
+        </pre>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 05 — Pressable                                                      */
 /* ------------------------------------------------------------------ */
 
 function PressableSection() {
@@ -403,7 +457,7 @@ function PressableSection() {
   return (
     <section className="section" id="pressable">
       <Reveal>
-        <SectionHeading index="04" title="pressable">
+        <SectionHeading index="05" title="pressable">
           <h2>Presión con masa</h2>
           <p className="section-copy">
             <code>usePressable</code> comprime el elemento con{" "}
@@ -444,7 +498,7 @@ function PressableSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 05 — selectedHighlight                                              */
+/* 06 — selectedHighlight                                              */
 /* ------------------------------------------------------------------ */
 
 const SUITE_FILES = [
@@ -486,7 +540,7 @@ function HighlightSection() {
   return (
     <section className="section" id="highlight">
       <Reveal>
-        <SectionHeading index="05" title="selectedHighlight">
+        <SectionHeading index="06" title="selectedHighlight">
           <h2>Selección que respira</h2>
           <p className="section-copy">
             El resaltado de selección no aparece: crece desde cero con un spring sobre{" "}
@@ -512,7 +566,7 @@ function HighlightSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 06 — Sección técnica                                                */
+/* 07 — Sección técnica                                                */
 /* ------------------------------------------------------------------ */
 
 const CURVE_WIDTH = 560;
@@ -547,7 +601,7 @@ function TechnicalSection() {
   return (
     <section className="section" id="motor">
       <Reveal>
-        <SectionHeading index="06" title="El motor">
+        <SectionHeading index="07" title="El motor">
           <h2>Física, no coreografía</h2>
           <p className="section-copy">
             El núcleo es un solver de springs con integración de Euler semi-implícito y
@@ -590,14 +644,14 @@ function TechnicalSection() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 07 — Cierre                                                         */
+/* 08 — Cierre                                                         */
 /* ------------------------------------------------------------------ */
 
 function ClosingSection() {
   return (
     <section className="section" id="uso">
       <Reveal>
-        <SectionHeading index="07" title="Uso">
+        <SectionHeading index="08" title="Uso">
           <h2>Un paquete, una importación</h2>
         </SectionHeading>
 
@@ -632,6 +686,7 @@ export default function App() {
       <SpringSection />
       <PresenceSection />
       <ModalSection />
+      <TooltipSection />
       <PressableSection />
       <HighlightSection />
       <TechnicalSection />
